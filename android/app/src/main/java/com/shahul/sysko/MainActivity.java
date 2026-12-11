@@ -55,6 +55,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
+        // The app's pages are local files; let them reach the Friends database (Firebase) online.
+        s.setAllowUniversalAccessFromFileURLs(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
 
