@@ -41,6 +41,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private volatile boolean ttsReady = false;
     private volatile String pendingText = null;
     private volatile float rate = 0.95f;
+    private volatile float pitch = 1.0f;
     private volatile String voiceName = "";
     private SpeechRecognizer recognizer;
     private boolean pendingListen = false;
@@ -83,6 +84,11 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     public void onInit(int status) {
         if (status != TextToSpeech.SUCCESS) return;
         applyVoice();
+        tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+            @Override public void onStart(String id) { js("window.__ttsStart && window.__ttsStart()"); }
+            @Override public void onDone(String id) { js("window.__ttsDone && window.__ttsDone()"); }
+            @Override public void onError(String id) { js("window.__ttsDone && window.__ttsDone()"); }
+        });
         ttsReady = true;
         String t = pendingText;
         pendingText = null;
@@ -112,13 +118,21 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private void speakNow(String text) {
         if (tts == null) return;
         tts.setSpeechRate(rate);
+        tts.setPitch(pitch);
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "sysko" + System.currentTimeMillis());
     }
 
     private class TtsBridge {
         @JavascriptInterface
         public void speak(String text, float speechRate) {
+            speakPitch(text, speechRate, 1.0f);
+        }
+
+        /** Same as speak, with a voice pitch so each cartoon character sounds different. */
+        @JavascriptInterface
+        public void speakPitch(String text, float speechRate, float voicePitch) {
             rate = speechRate;
+            pitch = voicePitch;
             if (!ttsReady) { pendingText = text; return; }
             speakNow(text);
         }
