@@ -370,6 +370,56 @@ button{cursor:pointer;}
 .cast-row{display:flex;gap:4px;overflow-x:auto;padding:4px 0 8px;}
 .cast-row button{flex:none;width:74px;border:none;background:none;padding:0;display:flex;flex-direction:column;align-items:center;font-size:.74rem;font-weight:700;color:var(--text-dim);}
 .cast-row .char{width:64px;height:70px;}
+.bubble .txt .w,.fb-line .w{cursor:pointer;border-radius:4px;}
+.fb-line .w{border-bottom:2px dashed currentColor;}
+.w.active{color:var(--blue-tx);border-bottom-color:var(--blue)!important;background:var(--blue-soft);}
+.wpop{position:fixed;z-index:95;min-width:130px;max-width:270px;background:var(--surface-2);border:2px solid var(--border);border-radius:14px;box-shadow:0 10px 26px var(--shadow);animation:wpIn .16s cubic-bezier(.3,1.4,.5,1) both;}
+.wpop .wp-arrow{position:absolute;top:-8px;width:14px;height:14px;background:var(--surface-2);border-left:2px solid var(--border);border-top:2px solid var(--border);transform:translateX(-50%) rotate(45deg);}
+.wpop .wp-head{position:relative;padding:8px 16px;font-family:'Baloo 2';font-weight:700;font-size:1.08rem;text-align:center;border-bottom:2px solid var(--border);}
+.wpop .wp-row{padding:8px 16px;text-align:center;font-size:1rem;border-bottom:2px solid var(--border);}
+.wpop .wp-row:last-child{border-bottom:none;}
+.wpop .wp-sec{padding:6px 16px 0;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);text-align:center;}
+.wpop .wp-row.dim{color:var(--text-dim);font-size:.88rem;}
+@keyframes wpIn{from{opacity:0;transform:translateY(-6px) scale(.92)}to{opacity:1;transform:none}}
+/* ---- depth: light from the top-left, soft shadows underneath ---- */
+body{background:radial-gradient(120% 55% at 50% -8%, color-mix(in srgb,var(--blue) 12%,var(--bg)), var(--bg) 62%) fixed;}
+.topbar{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 18px -12px rgba(0,0,0,.55);}
+.unit-head{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--uc) 72%,#fff) 0%,var(--uc) 42%,color-mix(in srgb,var(--uc) 78%,#000) 100%);
+  box-shadow:0 5px 0 color-mix(in srgb,var(--uc) 55%,#000),0 16px 26px -12px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.3);}
+.unit-head::after{content:"";position:absolute;right:30px;top:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%);pointer-events:none;}
+.unit-title{text-shadow:0 2px 0 rgba(0,0,0,.2);}
+.node-btn{background:radial-gradient(circle at 34% 26%,color-mix(in srgb,var(--uc) 50%,#fff) 0,var(--uc) 46%,color-mix(in srgb,var(--uc) 78%,#000) 100%);
+  box-shadow:0 8px 0 color-mix(in srgb,var(--uc) 55%,#000),0 16px 20px -6px rgba(0,0,0,.5),inset 0 -5px 0 rgba(0,0,0,.12),inset 0 3px 0 rgba(255,255,255,.28);}
+.node-btn:active{box-shadow:0 3px 0 color-mix(in srgb,var(--uc) 55%,#000),0 6px 10px -4px rgba(0,0,0,.5),inset 0 3px 0 rgba(255,255,255,.28);}
+.node-btn.done{background:radial-gradient(circle at 34% 26%,#FFF0B0 0,var(--gold) 46%,#D08A06 100%);box-shadow:0 8px 0 var(--gold-sh),0 16px 20px -6px rgba(0,0,0,.5),inset 0 -5px 0 rgba(0,0,0,.1),inset 0 3px 0 rgba(255,255,255,.4);}
+.node-btn.locked{background:radial-gradient(circle at 34% 26%,color-mix(in srgb,var(--surface-2) 70%,#fff) 0,var(--surface-2) 52%,color-mix(in srgb,var(--surface-2) 82%,#000) 100%);
+  box-shadow:0 8px 0 color-mix(in srgb,var(--surface-2) 62%,#000),0 14px 18px -8px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12);}
+.node-btn svg{filter:drop-shadow(0 2px 0 rgba(0,0,0,.25));}
+.start-pill{box-shadow:0 6px 14px -6px rgba(0,0,0,.5);}
+.pop{background:linear-gradient(160deg,color-mix(in srgb,var(--uc) 78%,#fff),var(--uc) 55%,color-mix(in srgb,var(--uc) 85%,#000));box-shadow:0 6px 0 color-mix(in srgb,var(--uc) 55%,#000),0 20px 32px -10px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.3);}
+.pop.locked{background:var(--surface-2);box-shadow:0 18px 30px -12px rgba(0,0,0,.6);}
+.char{filter:drop-shadow(0 6px 5px rgba(0,0,0,.22));}
+.btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--green) 72%,#fff),var(--green) 58%);box-shadow:0 4px 0 var(--green-sh),0 12px 20px -10px color-mix(in srgb,var(--green) 80%,transparent),inset 0 2px 0 rgba(255,255,255,.4);}
+.feedback.bad .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--red) 72%,#fff),var(--red) 58%);box-shadow:0 4px 0 var(--red-sh),0 12px 20px -10px color-mix(in srgb,var(--red) 80%,transparent),inset 0 2px 0 rgba(255,255,255,.35);}
+.btn.blue,.btn-sm,.mic{background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 72%,#fff),var(--blue) 58%);}
+.mic{box-shadow:0 5px 0 var(--blue-sh),0 14px 24px -10px color-mix(in srgb,var(--blue) 80%,transparent),inset 0 2px 0 rgba(255,255,255,.35);}
+.btn.primary:disabled,.btn-sm:disabled{background:var(--surface-2);box-shadow:none;}
+.opt,.tile,.mi,.phrase,.practice-card,.key,.small-btn,.icon-act{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 90%,#fff),var(--surface) 60%);box-shadow:0 8px 14px -12px rgba(0,0,0,.6);}
+.opt.sel,.mi.sel{background:var(--blue-soft);} .opt.good,.mi.ok{background:var(--ok-bg);} .opt.bad,.mi.wrong{background:var(--bad-bg);}
+.tile.used{background:var(--surface-2);box-shadow:inset 0 2px 4px rgba(0,0,0,.25);}
+.bubble{box-shadow:0 10px 20px -14px rgba(0,0,0,.7);}
+.track{box-shadow:inset 0 2px 4px rgba(0,0,0,.3);}
+.fill{box-shadow:0 0 10px -2px rgba(62,214,232,.55);}
+.text-input{box-shadow:inset 0 2px 6px rgba(0,0,0,.18);}
+.feedback{box-shadow:0 -12px 30px -12px rgba(0,0,0,.55);}
+.fb-badge{box-shadow:0 3px 0 rgba(0,0,0,.15),inset 0 2px 0 rgba(255,255,255,.35);}
+.stat{box-shadow:0 12px 22px -12px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.25);}
+.sheet{box-shadow:0 -16px 40px -12px rgba(0,0,0,.55);}
+.me-card,.week,.tip{box-shadow:0 10px 20px -14px rgba(0,0,0,.6);}
+.flame{filter:drop-shadow(0 10px 18px rgba(255,150,0,.45));}
+.streak-num{text-shadow:0 4px 0 #C26A00;}
+.center h2{text-shadow:0 3px 0 rgba(0,0,0,.25);}
+.ex-title{text-shadow:0 2px 0 rgba(0,0,0,.12);}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;}
   .particle,.confetti,.combo-burst .bolt,.flash{display:none!important;}
@@ -844,6 +894,108 @@ function charSVG(c, cls){
 }
 function castFor(ex){ return CAST[hash(String(ex.key || ex.sk || ex.prompt || "x") + "cast") % CAST.length]; }
 
+
+/* ---------------- word hints: tap a Slovak word to see what it means ---------------- */
+var GLOSS_EXTRA = {
+"a":"and","aj":"also|too|and","ako":"how|as|like","aká":"what kind of|what (is it like)","aké":"what kind of|what (are they like)","akú":"what kind of","aký":"what kind of|what (is it like)",
+"ale":"but","alebo":"or","anglicky":"English (the language)|in English","auto":"car","berie":"takes|(he/she) takes","biela":"white","bojí":"is afraid","bojím":"I'm afraid",
+"bol":"was (he)","bola":"was (she)","bratislava":"Bratislava (capital of Slovakia)","carlo":"Carlo (a name)","cestujem":"I travel","cestuješ":"you travel","cez":"through|over|during",
+"chceš":"you want|do you want","choďte":"go! (polite)","chutí":"tastes|(it) tastes good","chuť":"appetite|taste","citrónom":"lemon (with lemon)","cítim":"I feel","darí":"is going (well)|(it) goes",
+"decembri":"December (in December)","desiatej":"ten (at ten o'clock)","deviatej":"nine (at nine o'clock)","deň":"day","dnes":"today","do":"to|into|until","dobre":"well|fine|OK",
+"dobrá":"good","dobré":"good","dobrú":"good","dobrý":"good","dokument":"document","doma":"at home","domov":"home (going home)","doľava":"to the left",
+"dvadsaťjeden":"twenty-one","dvanástej":"twelve (at twelve o'clock)","dám":"I'll have|I'll give","dáte":"you'll have|will you have (polite)","dátum":"date","eva":"Eva (a name)",
+"ešte":"still|yet|more","farbu":"colour","februári":"February (in February)","festivale":"festival (at the festival)","film":"film|movie","firme":"company (at the company)",
+"fotku":"photo","historické":"historic","hlavné":"main","hodiny":"hours|o'clock|clock","hodín":"hours|o'clock","hotovosti":"cash (in cash)","hovoríte":"you speak (polite)",
+"hovoríš":"you speak","hrady":"castles","ideme":"we go|we're going|let's go","ideš":"you go|you're going","jablká":"apples","je":"is","jedia":"(they) eat","jedna":"one",
+"jedno":"one","jednoduchá":"simple|easy","jedálny":"dining|menu (jedálny lístok)","jeseň":"autumn","ješ":"you eat","johanna":"Johanna (a name)","johannu":"Johanna (a name)",
+"kam":"where (to)","kancelárii":"office (in the office)","kde":"where","kedy":"when","knihu":"book","konferenciu":"conference","koľkej":"what time (at what time)",
+"koľko":"how much|how many","košeľu":"shirt","krásny":"beautiful","kto":"who","kupujem":"I buy|I'm buying","kávu":"coffee","kúpim":"I'll buy","lete":"summer (in summer)",
+"lístok":"ticket|menu (jedálny lístok)","ma":"me","malá":"small|little","mama":"mum|mother","mark":"Mark (a name)","meste":"town (in town)","mestá":"towns|cities",
+"metro":"metro|underground","meškám":"I'm late","mi":"me|to me","minerálku":"mineral water","mliekom":"milk (with milk)","mnou":"me (with me)","modré":"blue",
+"moja":"my","moje":"my","musíš":"you must|you have to","má":"has|(he/she) has","máji":"May (in May)","málo":"little|not much|few","mám":"I have","máme":"we have",
+"máte":"you have (polite)","máš":"you have","môžeme":"we can|can we","môžeš":"you can|can you","mňa":"me","na":"on|at|to|for","najlepšie":"best","nakupovať":"to shop|shopping",
+"narodenia":"birth (deň narodenia = birthday)","narodeniny":"birthday","naša":"our","nech":"let|may (nech sa páči = here you are)","nemecka":"Germany (from Germany)",
+"nemecky":"German (the language)|in German","nemeškám":"I'm not late","nemusíte":"you don't have to (polite)","nemám":"I don't have","nepracujem":"I don't work",
+"nerobím":"I don't do|I'm not doing","nerozumie":"doesn't understand","nesmie":"must not|isn't allowed","nestalo":"didn't happen (nič sa nestalo = no problem)",
+"nevadí":"doesn't matter|never mind","nevie":"doesn't know","niečo":"something|anything","noc":"night","nová":"new","nájsť":"to find","nápad":"idea","o":"about|at (time)",
+"obedoval":"had lunch","obliekam":"I get dressed","odkiaľ":"where from","okne":"window (at the window)","oproti":"opposite|across from","osem":"eight","oslavu":"party|celebration",
+"otec":"father|dad","pani":"Mrs|madam|Ms","paradajku":"tomato","pekná":"pretty|nice","piješ":"you drink","pitie":"drinking|something to drink","pivo":"beer","pizza":"pizza",
+"piť":"to drink","platiť":"to pay","platím":"I pay|I'll pay","plávam":"I swim","po":"after|along|in (language)","podpíšte":"sign! (polite)","polievku":"soup",
+"poradu":"meeting","potrebujem":"I need","potrebujeme":"we need","pozdravom":"regards (s pozdravom = best regards)","pozornosť":"attention","pozvanie":"invitation",
+"pozvem":"I'll invite","poďte":"come! (polite)","pošlem":"I'll send","pošli":"send!","pracoval":"worked|was working","prax":"practice|work experience",
+"prednáške":"lecture (at the lecture)","prednášku":"lecture","prepáč":"sorry (informal)","prečo":"why","pri":"by|next to|at","profesor":"professor","profesorka":"professor (woman)",
+"projekte":"project (on the project)","práce":"work (from/to work)","prírode":"nature (in nature)","prísť":"to come","pán":"Mr|sir","páči":"likes (páči sa mi = I like it)",
+"rakúska":"Austria (from Austria)","raňajkoval":"had breakfast","relaxujem":"I relax","robil":"did|was doing","robíš":"you do|are you doing","rokov":"years","rozprávame":"we talk|we're talking",
+"rozvrh":"timetable|schedule","ryžu":"rice","rád":"glad|I like (rád + verb)","ráno":"morning|in the morning","róbert":"Róbert (a name)","s":"with","sa":"oneself (reflexive word)",
+"sestry":"sister's|sisters","si":"you are|oneself (reflexive)","siedmej":"seven (at seven o'clock)","siete":"networks (sociálne siete = social media)","slovenska":"Slovakia (from Slovakia)",
+"slovensku":"Slovakia (in Slovakia)","slovensky":"Slovak (the language)|in Slovak","slovenčina":"Slovak (the language)","slovenčinu":"Slovak (the language)","sme":"we are",
+"smejem":"I laugh","smeješ":"you laugh","so":"with","sobotu":"Saturday (on Saturday)","sociálne":"social","som":"I am|I'm","sprchujem":"I shower","spí":"sleeps|is sleeping",
+"stalo":"happened","staré":"old","ste":"you are (polite / plural)","stihneš":"you'll make it|you'll manage","stojí":"costs|stands","strede":"centre (in the centre)|Wednesday",
+"stredu":"Wednesday (on Wednesday)","stretneme":"we'll meet","stáž":"internship","sú":"they are|are","súhlasiť":"to agree","talianska":"Italy (from Italy)","tancovať":"to dance",
+"telefónne":"telephone (adj.)","teší":"pleased (teší ma = nice to meet you)","teším":"I'm looking forward|I'm glad","ti":"you|to you","to":"it|that|this","toto":"this",
+"tu":"here","tvoje":"your","uložím":"I'll save","umývam":"I wash","unavená":"tired","uvidíme":"we'll see","učiteľka":"teacher (woman)","v":"in|on (day)","vaša":"your (polite)",
+"vaše":"your (polite)","vegetarián":"vegetarian","verejná":"public","vezmem":"I'll take","večer":"evening|in the evening","večeru":"dinner","veľa":"a lot|many|much",
+"veľká":"big|large","vianoce":"Christmas","videl":"saw","vidím":"I see","vitajte":"welcome","vo":"in","volám":"I call (volám sa = my name is)","voláte":"you call (polite; ako sa voláte = what's your name)",
+"voláš":"you call (ako sa voláš = what's your name)","vpravo":"on the right","vzadu":"at the back|behind","vzdelanie":"education","vám":"you|to you (polite)","výborne":"excellent|great",
+"výborný":"excellent|delicious","včera":"yesterday","vľavo":"on the left","z":"from|out of","za":"for|behind|in (time)","zabudol":"forgot","zajtra":"tomorrow","zaplatíme":"we'll pay",
+"zaujímavé":"interesting","začína":"begins|starts","zdieľa":"shares","zdieľam":"I share","zdravie":"health (na zdravie = cheers / bless you)","zelenú":"green","zime":"winter (in winter)",
+"zle":"badly|bad|wrong","zo":"from|out of","zuzana":"Zuzana (a name)","ísť":"to go","ôsmej":"eight (at eight o'clock)","čaj":"tea","čas":"time","červené":"red","čierne":"black",
+"čistá":"clean","čo":"what","čí":"whose","čím":"what (by what / as what)","číslo":"number","čítam":"I read|I'm reading","ďakujeme":"thank you (from us)|we thank",
+"ďalej":"further|next|come in","šiestej":"six (at six o'clock)","šoférujem":"I drive","šoltys":"Šoltys (a surname)","španielsky":"Spanish (the language)|in Spanish",
+"športujem":"I do sports","študenti":"students","študujeme":"we study","štýl":"style","ťa":"you","že":"that","žijem":"I live","životný":"life (životný štýl = lifestyle)"
+};
+var GLOSS = {}, PHRASES = {};
+function gnorm(t){ return String(t).toLowerCase().replace(/[.,!?;:…"„“”()–]/g, " ").replace(/\s+/g, " ").trim(); }
+function addGloss(sk, en){
+  var k = gnorm(sk); if(!k) return;
+  var box = k.indexOf(" ") >= 0 ? PHRASES : GLOSS;
+  var list = box[k] = box[k] || [];
+  String(en).split(/\s*[|\/]\s*/).forEach(function(m){
+    m = m.trim().replace(/[.!]+$/, "");
+    var core = function(x){ return x.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z\u00C0-\u017F' ]/g, "").trim(); };
+    if(m && !list.some(function(x){ return core(x) === core(m); })) list.push(m);
+  });
+}
+COURSE.forEach(function(u){
+  u.lessons.forEach(function(l){ l.words.forEach(function(w){ addGloss(w[0], w[1]); }); });
+  (u.guide.phrases || []).forEach(function(p){ addGloss(p[0], p[1]); });
+});
+Object.keys(GLOSS_EXTRA).forEach(function(k){ addGloss(k, GLOSS_EXTRA[k]); });
+function closeGloss(){ var p = document.querySelector(".wpop"); if(p) p.remove(); document.querySelectorAll(".w.active").forEach(function(w){ w.classList.remove("active"); }); }
+function showGloss(el){
+  closeGloss();
+  var words = Array.prototype.slice.call(el.parentNode.querySelectorAll(".w"));
+  var i = words.indexOf(el), toks = words.map(function(w){ return gnorm(w.getAttribute("data-say")); });
+  var word = toks[i], phrase = null, pIdx = [];
+  // look for a phrase from the word lists that contains this word (longest first)
+  for(var n = 4; n >= 2 && !phrase; n--){
+    for(var st = Math.max(0, i - n + 1); st <= i && st + n <= toks.length; st++){
+      var key = toks.slice(st, st + n).join(" ");
+      if(PHRASES[key]){ phrase = key; pIdx = words.slice(st, st + n); break; }
+    }
+  }
+  var h = "";
+  if(phrase){
+    var shown = pIdx.map(function(w){ return w.getAttribute("data-say"); }).join(" ");
+    h += '<div class="wp-head">' + esc(shown) + '</div>' + PHRASES[phrase].slice(0, 3).map(function(m){ return '<div class="wp-row">' + esc(m) + '</div>'; }).join("");
+    if(GLOSS[word]) h += '<div class="wp-sec">' + esc(el.getAttribute("data-say")) + '</div>' + GLOSS[word].slice(0, 2).map(function(m){ return '<div class="wp-row">' + esc(m) + '</div>'; }).join("");
+  }else{
+    h += '<div class="wp-head">' + esc(el.getAttribute("data-say")) + '</div>';
+    h += GLOSS[word] ? GLOSS[word].slice(0, 3).map(function(m){ return '<div class="wp-row">' + esc(m) + '</div>'; }).join("") : '<div class="wp-row dim">No hint for this word</div>';
+  }
+  (pIdx.length ? pIdx : [el]).forEach(function(w){ w.classList.add("active"); });
+  var pop = document.createElement("div"); pop.className = "wpop"; pop.setAttribute("role", "tooltip");
+  pop.innerHTML = '<span class="wp-arrow"></span>' + h;
+  document.body.appendChild(pop);
+  var r = el.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  var cx = r.left + r.width / 2, left = Math.max(8, Math.min(window.innerWidth - pw - 8, cx - pw / 2));
+  var top = r.bottom + 10;
+  if(top + ph > window.innerHeight - 8){ top = r.top - ph - 10; pop.querySelector(".wp-arrow").style.cssText = "top:auto;bottom:-8px;transform:translateX(-50%) rotate(225deg)"; }
+  pop.style.left = left + "px"; pop.style.top = top + "px";
+  pop.querySelector(".wp-arrow").style.left = (cx - left) + "px";
+}
+window.addEventListener("scroll", closeGloss, true);
+
 /* ---------------- theme ---------------- */
 function applyTheme(){
   var t = state.theme || "dark";
@@ -966,7 +1118,7 @@ function renderPath(){
   COURSE.forEach(function(u){
     var el = document.createElement("section");
     el.className = "unit"; el.style.setProperty("--uc", u.color);
-    el.innerHTML = '<div class="unit-head"><div class="meta"><div class="unit-eyebrow">Unit ' + (u.idx+1) + ' · Book lesson ' + esc(u.book) + '</div><div class="unit-title">' + esc(u.title) + '</div><div class="unit-sk">' + esc(u.sk) + '</div></div>' +
+    el.innerHTML = '<div class="unit-head"><div class="meta"><div class="unit-eyebrow">Unit ' + (u.idx+1) + ' · Book lesson ' + esc(String(u.book).replace(/^lesson\s*/i, '')) + '</div><div class="unit-title">' + esc(u.title) + '</div><div class="unit-sk">' + esc(u.sk) + '</div></div>' +
       '<button class="guide-btn" type="button" data-guide="' + u.idx + '">' + I.book + 'Guide</button></div>';
     var items = u.lessons.map(function(l, li){ return { kind:"lesson", l:l, li:li }; });
     items.push({ kind:"review" });
@@ -1209,6 +1361,12 @@ function wordsHTML(text, sk){
     return clean ? '<span class="w" data-say="' + esc(clean) + '">' + esc(w) + '</span>' : esc(w);
   }).join("");
 }
+function fillWords(t, before){
+  // words cut by the blank (e.g. "Dobr" + "ý") are not real words, so they get no hint
+  t = String(t);
+  if(before){ var m = t.match(/^(.*\s)?(\S+)$/); return m ? wordsHTML(m[1] || "", true) + esc(m[2]) : wordsHTML(t, true); }
+  var n = t.match(/^(\S+)(\s.*)?$/); return n && !/^[.,!?;:…]+$/.test(n[1]) ? esc(n[1]) + wordsHTML(n[2] || "", true) : wordsHTML(t, true);
+}
 function sayBtn(t){ return '<button class="say" type="button" data-say="' + esc(t) + '" aria-label="Listen">' + I.speaker + '</button>'; }
 function charRow(ex, inner, cls){
   var c = castFor(ex); SPEAKER = c;
@@ -1243,7 +1401,7 @@ function flyTile(fromRect, text, toEl){
 
 function render(ex){
   var area = $("ex-area"); area.innerHTML = ""; area.scrollTop = 0;
-  evaluate = null; setCheck(false); SPEAKER = null; stopTalk();
+  evaluate = null; setCheck(false); SPEAKER = null; stopTalk(); closeGloss();
   $("skip-btn").hidden = ex.type !== "speak";
   $("check-btn").hidden = false;
   var h = "";
@@ -1377,7 +1535,7 @@ function render(ex){
 
   else if(ex.type === "fill"){
     h += '<h2 class="ex-title">Fill in the blank</h2>' +
-      charRow(ex, '<div class="txt">' + esc(ex.pre) + '<span class="blank" id="blank">&nbsp;</span>' + esc(ex.post) + '<span class="sub">' + esc(ex.en) + '</span></div>') +
+      charRow(ex, '<div class="txt">' + fillWords(ex.pre, true) + '<span class="blank" id="blank">&nbsp;</span>' + fillWords(ex.post, false) + '<span class="sub">' + esc(ex.en) + '</span></div>') +
       '<div class="opts-row" id="opts"></div>';
     area.innerHTML = h;
     var fsel = null, fbox = $("opts"), blank = $("blank");
@@ -1471,7 +1629,7 @@ function loseHeart(){
   S.hearts = Math.max(0, S.hearts - 1); $("hearts").textContent = S.hearts;
   var hb = $("hearts-box"); hb.classList.remove("hit"); void hb.offsetWidth; hb.classList.add("hit");
 }
-function onCheck(){ if(!evaluate) return; var res = evaluate(); evaluate = null; resolve(S.exs[S.queue[S.pos]], res); }
+function onCheck(){ closeGloss(); if(!evaluate) return; var res = evaluate(); evaluate = null; resolve(S.exs[S.queue[S.pos]], res); }
 function updateCombo(ok){
   if(ok){ S.combo++; S.best = Math.max(S.best, S.combo); } else S.combo = 0;
   var lab = $("combo-lab");
@@ -1553,7 +1711,8 @@ function showFeedback(ex, res, gain, hasChar){
     title = res.matchDone ? "Some pairs were wrong" : "Not quite";
     if(res.matchDone){ body += '<div class="fb-line">You matched them all in the end. This set will come back so you can try again.</div>'; }
     else {
-      body += '<div class="fb-line"><b>Correct answer:</b></div><div class="fb-line">' + esc(res.answer) + '</div>';
+      var skAns = !((ex.type === "build" || ex.type === "choice") && ex.dir === "sk-en");
+      body += '<div class="fb-line"><b>Correct answer:</b></div><div class="fb-line">' + (skAns ? wordsHTML(res.answer, true) : esc(res.answer)) + '</div>';
       var meaning = null;
       if(ex.type === "build" && ex.dir === "en-sk") meaning = ex.en;
       else if(ex.type === "hear" || ex.type === "listen" || ex.type === "fill") meaning = ex.en;
@@ -1675,11 +1834,12 @@ function backToPath(){
 /* ---------------- events ---------------- */
 document.addEventListener("click", function(e){
   var say = e.target.closest("[data-say]"); if(say){ speak(say.getAttribute("data-say")); }
+  if(say && say.classList.contains("w")) showGloss(say); else closeGloss();
   var g = e.target.closest("[data-guide]"); if(g){ playSfx("tap"); openGuide(+g.getAttribute("data-guide")); }
   if(e.target.closest("[data-close]") || e.target.classList.contains("sheet-wrap")) closeSheets();
   if(!e.target.closest(".pop")) closePop();
 });
-document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeSheets(); closePop(); } });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeSheets(); closePop(); closeGloss(); } });
 $("check-btn").addEventListener("click", onCheck);
 $("continue-btn").addEventListener("click", onContinue);
 $("skip-btn").addEventListener("click", function(){
@@ -1913,6 +2073,7 @@ socialInit();
 /* Android back button (called by the native shell) */
 window.__androidBack = function(){
   if(!$("guide-sheet").hidden || !$("settings-sheet").hidden || !$("friends-sheet").hidden){ closeSheets(); return true; }
+  if(document.querySelector(".wpop")){ closeGloss(); return true; }
   if(document.querySelector(".pop")){ closePop(); return true; }
   if(!$("screen-summary").hidden){ afterSummary(); return true; }
   if(!$("screen-streak").hidden){ showFriendStreaks(); return true; }
