@@ -441,6 +441,11 @@ body{background:radial-gradient(120% 55% at 50% -8%, color-mix(in srgb,var(--blu
 
   <main id="screen-path" class="screen">
     <div id="nudge-banner" class="nudge-banner" hidden><span style="font-size:1.4rem">👋</span><span class="t" id="nudge-text"></span><button class="icon-btn" type="button" id="nudge-close" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button id="backup-banner" class="practice-card" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8z"/><path d="M12 11v6m0-6-2.5 2.5M12 11l2.5 2.5"/></svg>
+      <span><span class="t1">Back up your progress</span><br><span class="t2">Make a free profile, or restore an old one</span></span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <button id="practice-card" class="practice-card" type="button" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
       <span><span class="t1">Practice your mistakes</span><br><span class="t2" id="practice-sub"></span></span>
@@ -1910,8 +1915,12 @@ function friendStreak(myDays, theirDays, since){
   return n;
 }
 function myStats(){
-  return { name:Social.me.name, code:Social.me.code, streak:state.streak, lastDate:state.lastDate, xp:state.xp,
-    weekXp:state.weekId === weekId() ? state.weekXp : 0, weekId:weekId(), days:state.days.slice(-120), updatedAt:Date.now() };
+  var d = { name:Social.me.name, code:Social.me.code, streak:state.streak, lastDate:state.lastDate, xp:state.xp,
+    weekXp:state.weekId === weekId() ? state.weekXp : 0, weekId:weekId(), days:state.days.slice(-120), updatedAt:Date.now(),
+    // full progress backup, so a reinstall or a new phone can get everything back with the friend code
+    progress:{ done:state.done, mistakes:Object.keys(state.mistakes).slice(0, 300), unlockAll:!!state.unlockAll } };
+  if(Social.friendsLoaded){ var fr = {}; Social.friends.forEach(function(f){ fr[f.uid] = f.since || ""; }); d.progress.fr = fr; }
+  return d;
 }
 async function socialInit(){
   if(!socialAvailable()){ Social.status = "off"; return; }
@@ -1921,6 +1930,7 @@ async function socialInit(){
     Social.me = await CLOUD.get("users/" + Social.uid);
     Social.status = "ready";
     if(Social.me) { await pushMyStats(); await checkNudges(); }
+    updateBackupBanner();
   }catch(e){ Social.status = "error"; Social.err = e; }
   if(!$("friends-sheet").hidden) renderFriends();
 }
@@ -1929,13 +1939,14 @@ async function pushMyStats(){
   try{ var d = myStats(); await CLOUD.set("users/" + Social.uid, d, true); Social.me = Object.assign(Social.me, d); }catch(e){}
 }
 function newCode(){ var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", c = ""; for(var i=0;i<6;i++) c += A[Math.floor(Math.random() * A.length)]; return c; }
-async function createProfile(name){
+async function createProfile(name, movedFrom){
   var code = null;
   for(var i=0;i<6 && !code;i++){ var c = newCode(); if(!(await CLOUD.get("codes/" + c))) code = c; }
   if(!code) throw new Error("code");
   await CLOUD.set("codes/" + code, { uid:Social.uid });
   Social.me = { name:name, code:code };
-  await CLOUD.set("users/" + Social.uid, myStats(), true);
+  var d = myStats(); if(movedFrom) d.movedFrom = movedFrom;
+  await CLOUD.set("users/" + Social.uid, d, true);
 }
 async function loadFriends(){
   var links = await CLOUD.list("users/" + Social.uid + "/friends");
@@ -1943,7 +1954,44 @@ async function loadFriends(){
     var u = await CLOUD.get("users/" + l.id);
     return u ? Object.assign({ uid:l.id, since:l.data.since }, u) : null;
   }));
-  Social.friends = out.filter(Boolean);
+  var list = out.filter(Boolean);
+  // a friend who restored onto a new phone has a new profile that points to the old one: hide the old one
+  var moved = {}; list.forEach(function(f){ if(f.movedFrom) moved[f.movedFrom] = 1; });
+  Social.friends = list.filter(function(f){ return !moved[f.uid]; });
+  Social.friendsLoaded = true;
+}
+async function restoreFrom(code){
+  code = String(code).trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if(code.length !== 6) throw new Error("Codes have 6 letters and numbers.");
+  var c = await CLOUD.get("codes/" + code);
+  if(!c) throw new Error("No profile has the code " + code + ". Check it and try again.");
+  var old = await CLOUD.get("users/" + c.uid);
+  if(!old) throw new Error("That profile has no saved progress.");
+  var p = old.progress || {}, gotLessons = !!(p.done && Object.keys(p.done).length);
+  state.xp = Math.max(state.xp, old.xp || 0);
+  Object.keys(p.done || {}).forEach(function(k){
+    var a = state.done[k], b = p.done[k];
+    state.done[k] = { stars: Math.max(a ? a.stars || 1 : 0, b && b.stars || 1) };
+  });
+  (p.mistakes || []).forEach(function(k){ state.mistakes[k] = 1; });
+  (old.days || []).forEach(function(d){ if(state.days.indexOf(d) < 0) state.days.push(d); });
+  state.days.sort(); if(state.days.length > 150) state.days = state.days.slice(-150);
+  if((old.lastDate || "") > (state.lastDate || "")){ state.lastDate = old.lastDate; state.streak = old.streak || 0; }
+  else if(old.lastDate === state.lastDate){ state.streak = Math.max(state.streak, old.streak || 0); }
+  if(old.weekId === weekId()){ state.weekId = old.weekId; state.weekXp = Math.max(state.weekId === weekId() ? state.weekXp : 0, old.weekXp || 0); }
+  if(p.unlockAll || !gotLessons) state.unlockAll = true;
+  save();
+  await createProfile(old.name || "Me", c.uid);
+  var fr = p.fr || {}, n = 0;
+  for(var fid in fr){
+    if(fid === Social.uid) continue;
+    try{
+      await CLOUD.set("users/" + Social.uid + "/friends/" + fid, { since: fr[fid] || todayStr() });
+      await CLOUD.set("users/" + fid + "/friends/" + Social.uid, { since: fr[fid] || todayStr() });
+      n++;
+    }catch(e){}
+  }
+  return { name: old.name, lessons: gotLessons, friends: n };
 }
 async function addFriend(code){
   code = code.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -1981,6 +2029,10 @@ async function checkNudges(){
 var AV_COLORS = ["#167A5B","#1E6CB0","#7A4BC2","#C0561C","#B5336A","#0B7C87","#9A5A0A","#3C59A8"];
 function avatar(name, uid){ return '<div class="avatar" style="background:' + AV_COLORS[hash(uid || name) % AV_COLORS.length] + '">' + esc((name || "?").trim().charAt(0).toUpperCase()) + '</div>'; }
 
+function updateBackupBanner(){
+  var b = $("backup-banner"); if(!b) return;
+  b.hidden = !(Social.status === "ready" && !Social.me);
+}
 function openFriends(){ $("friends-sheet").hidden = false; renderFriends(); if(Social.status === "ready" && Social.me) refreshFriends(); }
 async function refreshFriends(){
   if(Social.busy) return; Social.busy = true; renderFriends();
@@ -1997,7 +2049,11 @@ function renderFriends(){
     h = '<div class="empty">Couldn\'t connect. Check your internet connection.<br><br><button class="btn-sm" type="button" id="fr-retry">Try again</button></div>';
   }else if(!Social.me){
     h = '<p style="margin:0 0 4px">Pick the name your friends will see. You\'ll get a friend code to share.</p>' +
-      '<div class="field-row"><input class="field" id="fr-name" maxlength="20" placeholder="Your name" autocomplete="nickname"><button class="btn-sm" type="button" id="fr-create">Start</button></div><div class="msg" id="fr-msg"></div>';
+      '<div class="field-row"><input class="field" id="fr-name" maxlength="20" placeholder="Your name" autocomplete="nickname"><button class="btn-sm" type="button" id="fr-create">Start</button></div><div class="msg" id="fr-msg"></div>' +
+      '<p class="note">Your profile also backs up your progress online. If you ever reinstall the app or get a new phone, you can get everything back with your code.</p>' +
+      '<h3 style="color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 6px;font-size:.78rem">Reinstalled the app?</h3>' +
+      '<p style="margin:0 0 4px">Type your old friend code to restore your progress.</p>' +
+      '<div class="field-row"><input class="field code-in" id="fr-restore-code" maxlength="6" placeholder="Old code" autocomplete="off" autocapitalize="characters"><button class="btn-sm" type="button" id="fr-restore">Restore</button></div><div class="msg" id="fr-rmsg"></div>';
   }else{
     var me = Object.assign({ uid:Social.uid }, Social.me, myStats());
     h = '<div class="me-card">' + avatar(me.name, me.uid) + '<div style="flex:1;min-width:0"><div style="font-weight:700">' + esc(me.name) + '</div><div style="font-size:.8rem;color:var(--text-dim)">Your friend code</div><div class="code">' + esc(me.code) + '</div></div><button class="small-btn" type="button" id="fr-copy">Copy</button></div>' +
@@ -2039,7 +2095,20 @@ $("friends-body").addEventListener("click", async function(e){
     var name = $("fr-name").value.trim().replace(/\s+/g, " ");
     if(name.length < 2){ frMsg("Please type at least 2 letters.", "err"); return; }
     t.disabled = true; frMsg("Creating your profile…");
-    try{ await createProfile(name); renderFriends(); refreshFriends(); }catch(err){ t.disabled = false; frMsg("Couldn't create your profile. Check your internet connection.", "err"); }
+    try{ await createProfile(name); updateBackupBanner(); renderFriends(); refreshFriends(); }catch(err){ t.disabled = false; frMsg("Couldn't create your profile. Check your internet connection.", "err"); }
+  }
+  else if(t.id === "fr-restore"){
+    var rm = $("fr-rmsg"); t.disabled = true; rm.className = "msg"; rm.textContent = "Restoring…";
+    try{
+      var r = await restoreFrom($("fr-restore-code").value);
+      updateBackupBanner(); renderPath(); renderFriends(); await refreshFriends();
+      var parts = ["Welcome back, " + r.name + "! Your XP and streak are back."];
+      if(!r.lessons) parts.push("That backup was made before lessons were saved online, so all lessons are unlocked: jump back to where you were.");
+      if(r.friends) parts.push(r.friends + (r.friends === 1 ? " friend is" : " friends are") + " back too.");
+      parts.push("Your new friend code is " + Social.me.code + ".");
+      frMsg(parts.join(" "), "ok");
+      playSfx("complete");
+    }catch(err){ t.disabled = false; rm.className = "msg err"; rm.textContent = err && err.message && !/permission|network|offline|fetch/i.test(err.message) ? err.message : "Couldn't restore. Check your internet connection."; }
   }
   else if(t.id === "fr-copy"){
     var code = Social.me.code, text = "Learn Slovak with me on Sysko! My friend code is " + code;
@@ -2065,8 +2134,10 @@ $("friends-body").addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
   if(e.target.id === "fr-name") $("fr-create").click();
   if(e.target.id === "fr-code") $("fr-add").click();
+  if(e.target.id === "fr-restore-code") $("fr-restore").click();
 });
 $("friends-btn").addEventListener("click", openFriends);
+$("backup-banner").addEventListener("click", function(){ playSfx("tap"); openFriends(); });
 $("nudge-close").addEventListener("click", function(){ $("nudge-banner").hidden = true; });
 socialInit();
 
