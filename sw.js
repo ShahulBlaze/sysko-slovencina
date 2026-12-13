@@ -1,6 +1,6 @@
 // Sysko's Slovenčina — service worker
 // Network first (so updates show up right away when online), cache as offline fallback.
-const CACHE_VERSION = "sysko-v9";
+const CACHE_VERSION = "sysko-v10";
 const APP_SHELL = [
   "./",
   "./index.html",
